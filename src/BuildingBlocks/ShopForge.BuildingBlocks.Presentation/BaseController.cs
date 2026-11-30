@@ -15,7 +15,7 @@ public abstract class BaseController : ControllerBase
     protected ISender Mediator =>
         _mediator ??= HttpContext.RequestServices.GetRequiredService<ISender>();
 
-    protected IActionResult HandleFailure<T>(Result result) => result.Error.Code switch
+    protected IActionResult HandleFailure(Result result) => result.Error.Code switch
     {
         var code when code.EndsWith("NotFound") => Problem(
             statusCode: StatusCodes.Status404NotFound, title: result.Error.Code, detail: result.Error.Description),
